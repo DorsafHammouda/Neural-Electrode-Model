@@ -16,10 +16,10 @@ c_mg_vec = 0.041 * np.exp(-((t_eval - 12.0) ** 2) / (2.0 * (4.0 ** 2)))
 I_fbr_vec = 1.0 + 0.55 * (1.0 - np.exp(-t_eval / 8.0))
 
 # Cytotoxicity ODE parameters (replace k_max_mg, K_mg, n_tox, k_fbr with fitted/tuned values)
-k_max_mg = 0.05     # Maximum Mg2+-induced cellular damage rate [day^-1]
-K_mg = 0.50         # Half-maximal Mg2+ damage concentration [mmol/L]
-n_tox = 2.0         # Hill sensitivity coefficient for Mg2+ [unitless]
-k_fbr = 0.002       # FBR inflammation coupling rate [day^-1]
+k_max_mg = 0.138720     # Maximum Mg2+-induced cellular damage rate [day^-1]
+K_mg = 3.382287         # Half-maximal Mg2+ damage concentration [mmol/L]
+n_tox = 1.004713         # Hill sensitivity coefficient for Mg2+ [unitless]
+k_fbr = 0.000023       # FBR inflammation coupling rate [day^-1]
 I_b = 1.0           # Baseline normalized microglial response [unitless]
 
 # Initial condition
