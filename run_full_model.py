@@ -95,8 +95,9 @@ def main():
         raise RuntimeError(f"Cytotoxicity-FBR coupling did not converge (last change {change:.2e}).")
     print(f"Cytotoxicity-FBR coupling converged in {iteration} iterations.")
 
-    # 3. Impedance
+    # 3. Impedance (with FBR scar, and without scar for comparison)
     Z = calculate_impedance(C, G)
+    Z_no_scar = calculate_impedance(C, 0.0)
 
     # --- Report and save -------------------------------------------------
     print("\n day | Mg left | Mg2+ (mM) | cytotox (%) | microglia I | scar (um) | |Z| (kOhm)")
@@ -132,6 +133,26 @@ def main():
     fig.suptitle("Coupled magnesium neural electrode model")
     fig.tight_layout()
     fig.savefig(OUT_DIR / "full_model.png", dpi=150)
+
+    # Impedance with vs without glial scar (same degradation)
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    ax.plot(t, Z_no_scar["Z_total_mag_ohm"] / 1e3, label="Degradation only (no scar)")
+    ax.plot(t, Z["Z_total_mag_ohm"] / 1e3, label="Degradation + glial scar (FBR model)")
+    ax.set_yscale("log")
+    ax.set_xlabel("Time (days)")
+    ax.set_ylabel("|Z_total| at 1 kHz (kΩ)")
+    ax.set_title("Effect of glial scarring on electrode impedance")
+    ax.legend()
+    ax.grid(alpha=0.3, which="both")
+    fig.tight_layout()
+    fig.savefig(OUT_DIR / "impedance_scar_comparison.png", dpi=150)
+
+    print("\n day | |Z| no scar (kOhm) | |Z| with scar (kOhm) | scar adds")
+    for day in (0, 7, 14, 21, 28):
+        i = np.argmin(np.abs(t - day))
+        z0, z1 = Z_no_scar["Z_total_mag_ohm"][i], Z["Z_total_mag_ohm"][i]
+        print(f"{day:4d} | {z0 / 1e3:18,.1f} | {z1 / 1e3:20,.1f} | {100 * (z1 / z0 - 1):5.0f}%")
+
     print(f"\nOutputs saved to {OUT_DIR}")
     plt.show()
 
