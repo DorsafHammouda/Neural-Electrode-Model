@@ -36,6 +36,7 @@ OUT_DIR = ROOT / "full_model_results"
 T_EVAL = np.linspace(0, 28, 300)   # shared time grid (days)
 MAX_ITERATIONS = 50
 TOLERANCE = 1e-8
+FIG_DPI = 300      # poster quality
 
 
 def load_cytotoxicity_module():
@@ -133,7 +134,7 @@ def main():
         ax.set_xlabel("Time (days)")
     fig.suptitle("Coupled magnesium neural electrode model")
     fig.tight_layout()
-    fig.savefig(OUT_DIR / "full_model.png", dpi=150)
+    fig.savefig(OUT_DIR / "full_model.png", dpi=FIG_DPI)
 
     # Impedance with vs without glial scar (same degradation)
     fig, ax = plt.subplots(figsize=(7, 4.5))
@@ -146,7 +147,7 @@ def main():
     ax.legend()
     ax.grid(alpha=0.3, which="both")
     fig.tight_layout()
-    fig.savefig(OUT_DIR / "impedance_scar_comparison.png", dpi=150)
+    fig.savefig(OUT_DIR / "impedance_scar_comparison.png", dpi=FIG_DPI)
 
     # Impedance-only figures (with FBR scar)
     fig, ax = plt.subplots(figsize=(7, 4.5))
@@ -157,13 +158,13 @@ def main():
     ax.set_title("Total electrode impedance")
     ax.grid(alpha=0.3, which="both")
     fig.tight_layout()
-    fig.savefig(OUT_DIR / "impedance_total.png", dpi=150)
+    fig.savefig(OUT_DIR / "impedance_total.png", dpi=FIG_DPI)
 
     fig = plot_all_outputs(t, Z, "Impedance compartment outputs (full coupled model)")
     # Scar is 0 for the first ~2 days; show 6 decades below the peak instead of plunging to 0 on the log axis.
     scar_ax = fig.axes[5]
     scar_ax.set_ylim(bottom=np.nanmax(Z["R_scar_ohm"]) / 1e3 / 1e6)
-    fig.savefig(OUT_DIR / "impedance_all_outputs.png", dpi=150)
+    fig.savefig(OUT_DIR / "impedance_all_outputs.png", dpi=FIG_DPI)
 
     print("\n day | |Z| no scar (kOhm) | |Z| with scar (kOhm) | scar adds")
     for day in (0, 7, 14, 21, 28):
